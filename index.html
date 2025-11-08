@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Listado de Libros</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      text-align: center;
+      padding: 30px;
+    }
+    h2 {
+      color: #333;
+    }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 60%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <h2>📚 Listado de Libros</h2>
+  <div id="resultado"></div>
+
+  <script>
+    // Aquí puedes poner tus datos JSON (pueden venir de una API o archivo externo)
+    const datos = {
+      total: 4,
+      libros: [
+        { id: 1, nombre: "Cien años de soledad", anio: 1967 },
+        { id: 2, nombre: "Don Quijote de la Mancha", anio: 1605 },
+        { id: 3, nombre: "El principito", anio: 1943 },
+        { id: 4, nombre: "La sombra del viento", anio: 2001 }
+      ]
+    };
+
+    // Generamos el HTML de la tabla
+    let html = `<h3>Total de libros: ${datos.total}</h3>`;
+    html += `<table>
+      <tr><th>ID</th><th>Nombre</th><th>Año</th></tr>`;
+
+    datos.libros.forEach(libro => {
+      html += `<tr>
+        <td>${libro.id}</td>
+        <td>${libro.nombre}</td>
+        <td>${libro.anio}</td>
+      </tr>`;
+    });
+
+    html += `</table>`;
+    document.getElementById('resultado').innerHTML = html;
+  </script>
+</body>
+</html>
